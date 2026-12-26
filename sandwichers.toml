@@ -1,0 +1,661 @@
+# BSC Active Sandwicher Registry
+# Maintained by statediff-labs
+#
+# Every listed cluster is backed by verifiable on-chain proof triplets
+# (block, pool, front_tx, victim_tx, back_tx). Verify independently with:
+#   python3 scripts/verify.py --rpc https://bsc-dataseed.binance.org
+#
+# IMPORTANT FOR BUILDERS:
+#   - `tx_to_addresses` contains dedicated private sandwich contracts safe to match on `tx.to`.
+#   - `log_or_trace_addresses` contains internal contracts called behind public routers;
+#     match these on execution traces / receipt logs, NEVER on `tx.to`.
+#   - `vault_addresses` contains capital-holding addresses linked via token transfers.
+#   - NEVER block any address in `[safety].never_block_routers`.
+
+[meta]
+schema_version = 1
+chain = "bsc"
+chain_id = 56
+updated_at = "2026-12-26T11:00:00Z"
+updated_block = 141588562
+maintainer = "statediff-labs"
+
+[safety]
+never_block_routers = [
+  "0xd9c500dff816a1da21a48a732d3498bf09dc9aeb", # PancakeSwap UniversalRouter
+  "0x10ed43c718714eb63d5aa57b78b54704e256024e", # PancakeSwap V2 Router
+  "0x13f4ea83d0bd40e75c8222255bc855a974568dd4", # PancakeSwap SmartRouter
+  "0x1b81d678ffb9c0263b24a97847620c99d213eb14", # PancakeSwap V3 SwapRouter
+  "0x111111125421ca6dc452d289314280a0f8842a65", # 1inch AggregationRouter v6
+  "0x1111111254eeb25477b68fb85ed929f73a960582", # 1inch AggregationRouter v5
+  "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c", # WBNB
+  "0x55d398326f99059ff775485246999027b3197955", # USDT
+  "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d", # USDC
+  "0x238a358808379702088667322f80ac48bad5e6c4", # PancakeSwap Infinity Vault
+  "0xa0ffb9c1ce1fe56963b0321b32e7a0302114058b", # PancakeSwap Infinity CLPoolManager
+]
+
+# ------------------------------------------------------------------------------
+# 1. cluster-0x620b88dd — Multi-executor V2 & V3 cluster sharing vault 0x620b88dd
+# ------------------------------------------------------------------------------
+[[cluster]]
+id = "cluster-0x620b88dd"
+status = "active"
+category = "atomic_v2_v3"
+observed_builders = ["48club", "blockrazor", "jetbldr", "nodereal"]
+last_seen_block = 141585391
+tx_to_addresses = [
+  "0x80a4db534975a6e9c1f03541ded2d04341dbb818",
+  "0x81a21c5df04e153e70d7575c888d032d54f83039",
+  "0xe0d6928fcc1e08618a17eaab6c6e84e4b81df80d",
+  "0x452b3495b3cd43316208dba39b432a40046e425f",
+]
+log_or_trace_addresses = []
+vault_addresses = [
+  "0x620b88ddc60540da7e2c5d718a4b9590229ce745",
+]
+retired_addresses = []
+notes = "Multi-executor operator sharing vault 0x620b88dd across V2 and V3 pools."
+
+  [[cluster.proofs]]
+  block = 141585235
+  builder = "48club"
+  pool = "0xd5d837edc0bebc418662e76b04f6fe942d4c931f"
+  front_idx = 30
+  victim_idx = 31
+  back_idx = 32
+  front_tx = "0x71d08495839eab49bd5652ad37933408bb7675df3c7c5fe106f110233db0541b"
+  victim_tx = "0x85bacc3d06dfc4cc6e1d710b60f1945b2552d3977fbaef191c0ac73fc55f3356"
+  back_tx = "0x4a3c67324bf5b89f11240c83d71b166a3b53cf6d226f6522ecd97905f20cbc63"
+
+  [[cluster.proofs]]
+  block = 141578259
+  builder = "jetbldr"
+  pool = "0x45260bf8e46d251aa9a857ad3b0e8822ba21dfe4"
+  front_idx = 4
+  victim_idx = 5
+  back_idx = 6
+  front_tx = "0x2335ca47f80841e104c80ffcaf49fae5651a116a47529b79f59e4e7ee0497194"
+  victim_tx = "0xf574a70394b5e5f61aaaf8d3758072cbdd5cf04f84d6722faf64edd5ac5148e6"
+  back_tx = "0x8e2035b3c268e4e90e507e41902b6584abd29646891215524dbfe723872ab0c1"
+
+  [[cluster.proofs]]
+  block = 141568760
+  builder = "48club"
+  pool = "0x1872645dd982c640b0d8c037051db0ec2f3588d8"
+  front_idx = 9
+  victim_idx = 10
+  back_idx = 11
+  front_tx = "0xc8df09511427b396bb204c87756fe628b7270b6b5c75bd224d86b8535b5c5348"
+  victim_tx = "0x5c4faf56849881a1637e926ea244d97b53165f10dcdcbdaee4439da05b4bc475"
+  back_tx = "0x86ca83adcee4e591c445238ed077c4b321d2ca4af49791ed742452583c2d75cc"
+
+  [[cluster.proofs]]
+  block = 141566130
+  builder = "jetbldr"
+  pool = "0x172fcd41e0913e95784454622d1c3724f546f849"
+  front_idx = 3
+  victim_idx = 5
+  back_idx = 6
+  front_tx = "0x977e7b26534c0ecedfd9b5ceb24e0c1b69bb3035be0c38db948a442911f5c9a9"
+  victim_tx = "0x98dabd753393082eea883570def7ec77a4a5d131093b4a8ce082e668ad859e96"
+  back_tx = "0x17c08452072bd6fc47be8e64312bc36780b29fbc3be04aa5152cd1c3b82a1d33"
+
+  [[cluster.proofs]]
+  block = 141471677
+  builder = "nodereal"
+  pool = "0x0022f0dcd574a1e646250eebd086781823434504"
+  front_idx = 0
+  victim_idx = 1
+  back_idx = 2
+  front_tx = "0x4bcce8fa1e52d3a279c5f669335385a36f4d92d74c232fd48379cdc60652fa67"
+  victim_tx = "0x951b3743c8423524d1a50005ce762e6e4b8414c7b39eeed1eb9d54c1952ccc00"
+  back_tx = "0x8b9b3881e933cdaff54563691a41612f721f5698be5ac24fc26ecaa4b0e1305e"
+
+# ------------------------------------------------------------------------------
+# 2. cluster-0x52cc91cb — Router-invoked atomic V2 cluster (filter on logs/trace)
+# ------------------------------------------------------------------------------
+[[cluster]]
+id = "cluster-0x52cc91cb"
+status = "active"
+category = "atomic_v2"
+observed_builders = ["48club"]
+last_seen_block = 141581195
+tx_to_addresses = []
+log_or_trace_addresses = [
+  "0x6f307a1b4581dc975c6441377029497ccd5f11a3",
+  "0xe0177b36a41d5a9285594f1a026bd0cf8edb96d7",
+  "0x0f8ee1bbe6e9dfd5585212e1bef51f94720ef6fa",
+]
+vault_addresses = [
+  "0x52cc91cbd35c9766db36f4b031fdf847bd3a3836",
+]
+retired_addresses = []
+notes = "Transactions target PancakeSwap UniversalRouter; never filter tx.to. Match on log_or_trace_addresses or vault_addresses during simulation/trace."
+
+  [[cluster.proofs]]
+  block = 141581195
+  builder = "48club"
+  pool = "0xe043558b77e2b4c262d7d6e579b005ceb7f4591c"
+  front_idx = 18
+  victim_idx = 19
+  back_idx = 20
+  front_tx = "0x3ec9e4958c28b61176b71816907a2bb122054295150443909016bd5463b0da8d"
+  victim_tx = "0x4a40e380e7a502d61b1206cf47b64ba6d6824315443a8313856796d0fa7afb75"
+  back_tx = "0xa915624b1a2e9136d4fa0cb5f132880e886544dbf6e29bffdc561472dbd46d92"
+
+  [[cluster.proofs]]
+  block = 141575949
+  builder = "48club"
+  pool = "0x5faf30e8ef6bba8fc84b74b40ee01aaf8c1898ba"
+  front_idx = 25
+  victim_idx = 26
+  back_idx = 27
+  front_tx = "0xa069a4615160ef3e50d3a5f409625dc829f4d6feaa662940df5be0c8e8721810"
+  victim_tx = "0x98eec6d7791a67967108c16dd9cd8cfdf04398daf62084a85c96e752d6020176"
+  back_tx = "0x2f6d736c6eca6726a92f96b644f768b10efae34985e362b9127f3a375ab43f77"
+
+  [[cluster.proofs]]
+  block = 141575019
+  builder = "48club"
+  pool = "0xe2052f76ea53ad50d487e910b061cc938edc229f"
+  front_idx = 3
+  victim_idx = 4
+  back_idx = 5
+  front_tx = "0x546f06b1d9dcf172c42bc3e328ff93903e7515fdb29ea5918cfe74a979a4e3fb"
+  victim_tx = "0x12c85cde19ffc0f402f32d34135a2d0a94c56c854a26f0086e404da29d58551b"
+  back_tx = "0xd6a245be118fce083be908eef22138a71eaeb3f3da1b2f185633ce558e6a59d2"
+
+# ------------------------------------------------------------------------------
+# 3. cluster-0xbbcccf3d — Split front/back atomic V3 cluster
+# ------------------------------------------------------------------------------
+[[cluster]]
+id = "cluster-0xbbcccf3d"
+status = "active"
+category = "atomic_v3"
+observed_builders = ["48club", "blockrazor", "nodereal"]
+last_seen_block = 141585220
+tx_to_addresses = [
+  "0xbbcccf3d12d21d8022ae67be0b238816291257d4",
+  "0xc47b0de0cc87e87f1997aa0c7d221f10da496038",
+]
+log_or_trace_addresses = []
+vault_addresses = [
+  "0x7ec4a21aef37e4682f543cdc9b5fb6509b3816a7",
+]
+retired_addresses = []
+notes = "Uses dedicated frontrun (0xbbcccf3d) and backrun (0xc47b0de0) contracts. Other associated contracts that also run standalone non-sandwich arbitrage are excluded to avoid false positives."
+
+  [[cluster.proofs]]
+  block = 141585220
+  builder = "nodereal"
+  pool = "0x0e6e1f47c64f517fc9dc35698718c7dfc708d534"
+  front_idx = 1
+  victim_idx = 2
+  back_idx = 3
+  front_tx = "0x43a12023d9453d6bd07c4bb114d34bb14cc77390611fe41a0a10e4d02c5c503d"
+  victim_tx = "0x3efbc75c92c2d4db8ff32142f905e404b45e43144d9f55f10c01c235fbdda982"
+  back_tx = "0x5b298737c9e060d0becb779851cb2fb1301e8539bb0afb186c826356e504a144"
+
+  [[cluster.proofs]]
+  block = 141585216
+  builder = "blockrazor"
+  pool = "0x0e6e1f47c64f517fc9dc35698718c7dfc708d534"
+  front_idx = 8
+  victim_idx = 9
+  back_idx = 10
+  front_tx = "0xcb7bdea7ae601bd7077838be5bc343f42bd853837612eea2ed20e4d4ef76f57a"
+  victim_tx = "0x0572c22171c9cced0f2fc284788b3c283cbdbb7826977b89c6269f214541f6e1"
+  back_tx = "0x38e77f56faae385ae7026eb45dc6c169a7e8c7bb50a3a23235ed771463bfc4c8"
+
+  [[cluster.proofs]]
+  block = 141583925
+  builder = "48club"
+  pool = "0xfc58462502b7c47f166292df6e6b11e1ae41f314"
+  front_idx = 1
+  victim_idx = 2
+  back_idx = 3
+  front_tx = "0xfc9f0ed515f64c970ee156615e281acf338bf97b8242dfc210089a8210bbbe4c"
+  victim_tx = "0x1808de31c25423f1248f693b585baeacf1aed2613121f63736b2a5bbc0504fe0"
+  back_tx = "0x736f5ea4d81d3a21e3b212c8822f3a47952733f9793c4033a1525a7acf7a0df8"
+
+# ------------------------------------------------------------------------------
+# 4. cluster-0x78ce84d4 — Atomic V3 cluster (rotated from 0x5367aa4a at 141520523)
+# ------------------------------------------------------------------------------
+[[cluster]]
+id = "cluster-0x78ce84d4"
+status = "active"
+category = "atomic_v3"
+observed_builders = ["48club", "blockrazor", "jetbldr", "nodereal"]
+last_seen_block = 141585273
+tx_to_addresses = [
+  "0x78ce84d4c9c710e9e01bd236194794a563b90f38",
+]
+log_or_trace_addresses = []
+vault_addresses = []
+retired_addresses = [
+  "0x5367aa4af4ba5f397f2368bccc0d18e57ca459c1",
+]
+notes = "Rotated from 0x5367aa4a (last seen block 141519935) to 0x78ce84d4 (first seen block 141520523) using the same 7 sender EOAs."
+
+  [[cluster.proofs]]
+  block = 141585273
+  builder = "jetbldr"
+  pool = "0xba20fe9506a904a30ebb8b7c348f4969f5a5ea07"
+  front_idx = 5
+  victim_idx = 6
+  back_idx = 7
+  front_tx = "0x75a251fa02c966c656aeb1b4cf23118efa1341cb9bfd6879c233dba335536d32"
+  victim_tx = "0xfd3d273911f754c5b65fb9491ff2f9a3130131fab40e99b5e1926d512877ad2c"
+  back_tx = "0x18c5c477fea4897d11fb2f2658b70c2f771aee35566cbc6ff6929373e83a9bde"
+
+  [[cluster.proofs]]
+  block = 141584462
+  builder = "48club"
+  pool = "0xa39c258cbc35cb243a18ecba38bfb024aeb3c709"
+  front_idx = 32
+  victim_idx = 33
+  back_idx = 34
+  front_tx = "0xfd576dfd75c635cd6d3c39914edde473ccb7b703cf94fa84d3081416ec84a60b"
+  victim_tx = "0xa9723e162f51a88538680d9902c7454a38839f6fad1938edc905180cc67f9618"
+  back_tx = "0x78ad1e2585823d0b17b08791c8042c353ea718723fa17a9d8bdf59cb752a7542"
+
+  [[cluster.proofs]]
+  block = 141582425
+  builder = "48club"
+  pool = "0x5aa69a664b10a6c3685b1c81840affc9b4d66103"
+  front_idx = 2
+  victim_idx = 3
+  back_idx = 4
+  front_tx = "0x57909255e972d075418f9985ab5094f3328ff3e35ab28144fb2769a3eab52cbd"
+  victim_tx = "0x77da82ce682e41a71756ca6756d06282abda5a661508b482f366158f25a1cc93"
+  back_tx = "0x1ae082231f09e62ead3566139e0609639c4a451322af916dccf227473c90c3ec"
+
+  [[cluster.proofs]]
+  block = 141519803
+  builder = "48club"
+  pool = "0xba20fe9506a904a30ebb8b7c348f4969f5a5ea07"
+  front_idx = 8
+  victim_idx = 9
+  back_idx = 10
+  front_tx = "0xe864fa2c4cabe00e68659aa60829beb084ea714192ba01eb914a977b969e8e10"
+  victim_tx = "0x8b202952d2b129c6edefae2e190c02fcc5df537c60027aeaf4e8d2bf52eb0d0d"
+  back_tx = "0x6cc45c22ca42a7516e4e5c559a2ce62b48399bdaac9b2948413b143504154545"
+
+# ------------------------------------------------------------------------------
+# 5. cluster-0x19f3ece0 — Atomic V3 cluster
+# ------------------------------------------------------------------------------
+[[cluster]]
+id = "cluster-0x19f3ece0"
+status = "active"
+category = "atomic_v3"
+observed_builders = ["48club", "blockrazor"]
+last_seen_block = 141585329
+tx_to_addresses = [
+  "0x19f3ece05222b6f31b28e4efcdc01a73a4729cb0",
+]
+log_or_trace_addresses = []
+vault_addresses = [
+  "0x601c624dd2bad335cb003cfad3ef8b8f4ad77abd",
+]
+retired_addresses = []
+notes = "Dedicated atomic V3 sandwich contract settling inventory through 0x601c624d."
+
+  [[cluster.proofs]]
+  block = 141585329
+  builder = "blockrazor"
+  pool = "0x810fa742697cb2ca94b9772518737acae87e6759"
+  front_idx = 46
+  victim_idx = 47
+  back_idx = 48
+  front_tx = "0xd33070f0bb78bc0f0e949b7b46d672a9f6cd58c445158ab924329d92f7216293"
+  victim_tx = "0xac07bdf84a50ecefed678e1bb4f1b9b1cdb66edb09b7218cb8545d70c8ac6ca5"
+  back_tx = "0x36921460bf49594a078652c2c2ac6ed324270b30d364d002b236172d24436957"
+
+  [[cluster.proofs]]
+  block = 141585061
+  builder = "blockrazor"
+  pool = "0xb8a3a3789b351ed3a8da1ba69f859a2905965d5b"
+  front_idx = 11
+  victim_idx = 12
+  back_idx = 13
+  front_tx = "0x58f890e9f8d4b4e01efbf92305c3f0c7e5c0f5ddd6d40fb1fd01c4fde6999cc3"
+  victim_tx = "0x60e02978bb9c506d7ffbb191cf27ece287103f74cabf58cf2b2e4acf02059bc6"
+  back_tx = "0xf7f58ca66f73f4608608fa1f11ea46ecfce86e7bc5cdd5791a06207df1755dfb"
+
+  [[cluster.proofs]]
+  block = 141581597
+  builder = "48club"
+  pool = "0xa2c1e0237bf4b58bc9808a579715df57522f41b2"
+  front_idx = 2
+  victim_idx = 3
+  back_idx = 4
+  front_tx = "0x792eaa2ffbf42b6b556de833bf81617b6c921bd376742ed3ea8d7f9086768aa8"
+  victim_tx = "0x50955404e04c8115edb498bcf98b093ddd1b4cd358e825b11fd7aa1647e53a6c"
+  back_tx = "0xb9661ad72e01f6dbbaa0f3760aaae33a4c1fe2533f6e921cc6ac8cffc65ab983"
+
+# ------------------------------------------------------------------------------
+# 6. cluster-0x51da2d95 — Atomic V3 cluster
+# ------------------------------------------------------------------------------
+[[cluster]]
+id = "cluster-0x51da2d95"
+status = "active"
+category = "atomic_v3"
+observed_builders = ["48club", "blockrazor"]
+last_seen_block = 141585265
+tx_to_addresses = [
+  "0x51da2d95a5e3c1a642d9287b39acd582ec19b791",
+]
+log_or_trace_addresses = []
+vault_addresses = []
+retired_addresses = []
+notes = "Dedicated atomic V3 sandwich contract."
+
+  [[cluster.proofs]]
+  block = 141585265
+  builder = "blockrazor"
+  pool = "0x55d0119a43a0e2c54fd6eb1f17e3b883eedba602"
+  front_idx = 3
+  victim_idx = 4
+  back_idx = 5
+  front_tx = "0x3f795d2535b11327bfeb303c2f0567040fa0fd794cd03d6ba75aacac51dc8af2"
+  victim_tx = "0x9630f4047ed261964ecc3b8fb89b1d1a7963652c91b90264725d78d5e0b93e75"
+  back_tx = "0xe0534809f3b8803bd9293b9b817dff18eef579d7c1a12ba6fbbf514fccc6bd84"
+
+  [[cluster.proofs]]
+  block = 141585199
+  builder = "blockrazor"
+  pool = "0x55d0119a43a0e2c54fd6eb1f17e3b883eedba602"
+  front_idx = 10
+  victim_idx = 11
+  back_idx = 12
+  front_tx = "0x4a4cd254ca065ee1de97c8c392a6bf87d006eead1a5070448c9909319247cf05"
+  victim_tx = "0x8dfa998911ef01ca6656a46e9a1c4e2938f50e9f200cb38aedd19f8117c968c7"
+  back_tx = "0x6fd132c8fd93f1ee3cdc6c580785f79cf81b8680a7f3bfa06009e9918686319e"
+
+  [[cluster.proofs]]
+  block = 141582055
+  builder = "48club"
+  pool = "0x9f599f3d64a9d99ea21e68127bb6ce99f893da61"
+  front_idx = 36
+  victim_idx = 37
+  back_idx = 38
+  front_tx = "0x76fb56b7dc134fd1c5ea36c4958d79229225fc8773f77e7a824dae460c51a8f4"
+  victim_tx = "0x50fec3f7d6a82c149adc42fc836517d26a6880d4c01220af43b2d714acffb503"
+  back_tx = "0xa6d3f232116c65c313cdc7202465d7565b4170b9fc69207fa000b3def09ffc3b"
+
+# ------------------------------------------------------------------------------
+# 7. cluster-0x07d9fe3e — Non-atomic V2 cluster sharing vault 0x06e0e923
+# ------------------------------------------------------------------------------
+[[cluster]]
+id = "cluster-0x07d9fe3e"
+status = "active"
+category = "non_atomic_v2"
+observed_builders = ["48club", "blockrazor", "nodereal"]
+last_seen_block = 141584457
+tx_to_addresses = [
+  "0x07d9fe3e5f317c1facb985e1dee13fcec59777a3",
+  "0x953b1372e5d70e0ce28840604e2d40ff7d752859",
+]
+log_or_trace_addresses = []
+vault_addresses = [
+  "0x06e0e923e01023bb523901827cc4349347bb49f8",
+]
+retired_addresses = []
+notes = "Non-atomic same-block and cross-block V2 sandwich cluster sharing vault 0x06e0e923."
+
+  [[cluster.proofs]]
+  block = 141583333
+  builder = "blockrazor"
+  pool = "0x70f3d98041e37fc82ef7097e689faecaf5444ec6"
+  front_idx = 1
+  victim_idx = 2
+  back_idx = 8
+  front_tx = "0x9293817d7d72516f7a83ffdc6bfb4bea05f2806eed7a4c80870a54bbbf5f3a0a"
+  victim_tx = "0x85a4bc86748eed9be10352faf5881c63d64d391714b83ea72672a3b6f64d10fd"
+  back_tx = "0xbb21a04adc314d880dba34f0fd6ee9bf72fa22cc454274564c368956d00fb45a"
+
+  [[cluster.proofs]]
+  block = 141581751
+  builder = "48club"
+  pool = "0x2091615f6f1e13f5e4ed7068687dc96028ca5073"
+  front_idx = 1
+  victim_idx = 49
+  back_idx = 81
+  front_tx = "0x171f266a9a0d559f60c8e909f1b5b75b6881eb1b863a79bd4806b8e25c0900e8"
+  victim_tx = "0xef4aca9f8ed84b4c8022ef238210c47c8b14751f4d39353a2f3ac185657d33d6"
+  back_tx = "0xdd29eaf3b8c02f37a2fc5ec8d74509ea97b12c7334c86479b022da3d0e43b2f5"
+
+  [[cluster.proofs]]
+  block = 141557306
+  builder = "nodereal"
+  pool = "0xd67828dd6bde47d2bc943eae2a1e5e7edb934588"
+  front_idx = 0
+  victim_idx = 1
+  back_idx = 8
+  front_tx = "0xa454e4157164b356f0e0c7d9a7cc6475742d00f3596c86ec3f7869db18538594"
+  victim_tx = "0xc862cd644ab021ae13ef4a89c2eb566c5e7f8e1ffd5c00f105195ed9b9ed41ec"
+  back_tx = "0x87cfc0cbfd0ade42a982267d872fa675349bfa372feebdea24d13ddeeb3f816e"
+
+# ------------------------------------------------------------------------------
+# 8. cluster-0xf98de191 — Concentrated-liquidity V3 & InfinityCL cluster
+# ------------------------------------------------------------------------------
+[[cluster]]
+id = "cluster-0xf98de191"
+status = "active"
+category = "atomic_cl"
+observed_builders = ["48club", "blockrazor", "jetbldr", "nodereal"]
+last_seen_block = 141584874
+tx_to_addresses = [
+  "0xf98de191900c6064f3f3996fe2d0c1632d68f417",
+]
+log_or_trace_addresses = []
+vault_addresses = [
+  "0x144d395b5562c742259932d2ee6e1d8d092a21b8",
+]
+retired_addresses = []
+notes = "Concentrated-liquidity cluster active on V3 and InfinityCL pools, settling inventory via vault 0x144d395b."
+
+  [[cluster.proofs]]
+  block = 141584874
+  builder = "jetbldr"
+  pool = "0x258474cd00b4f42842ed424e6c2c1da0087031b8"
+  front_idx = 5
+  victim_idx = 6
+  back_idx = 7
+  front_tx = "0x123a41e86aa9ef2973ae6eb69ac7c9c1b6e2cb00c9e4bbffcae938cfa5da83a7"
+  victim_tx = "0xe253dee69e6b9e2cdbaaa179b336775b549aed2e428ed88017d3b4786bd75cb5"
+  back_tx = "0x0f2fb0c1c5679611cdd597131a5dc91035924b15d851347e8ff03f58630f95a1"
+
+  [[cluster.proofs]]
+  block = 141582846
+  builder = "48club"
+  pool = "0x673516e510d702ab5f2bbf0c6b545111a85f7ea7"
+  front_idx = 4
+  victim_idx = 5
+  back_idx = 6
+  front_tx = "0xeb1e52cff7c6b37a4c77842e6a583d7662b0fcb7bb1a8ae2a8696325f98ec54b"
+  victim_tx = "0x7ba52d90c194bcfc41c2cbdb0a1c7ac1ceb02f2512caccaa7908f4ed714b5c17"
+  back_tx = "0xd9b1eccac2ffdba1c21891ad772a242dda3fd598b22b7b72e61e89d629d92159"
+
+  [[cluster.proofs]]
+  block = 141582585
+  builder = "jetbldr"
+  pool = "0x24d01c45d3fc828e99c6c34cf6ddb9a39260b7fb2bc849833195caac3c987176"
+  front_idx = 5
+  victim_idx = 6
+  back_idx = 7
+  front_tx = "0xc087261babed48956748b5371a6afe2d12dfd975531a1a24b80964d95d6bea8f"
+  victim_tx = "0x082e5c9ea2fa3fecd430eca5f43bde9c63eba6f9aab575603da1570d313447c6"
+  back_tx = "0xbe7d86d4d29543f4da8092f0a9449240d41c2eb3fa7a734773efd6b909005194"
+
+# ------------------------------------------------------------------------------
+# 9. cluster-0x37b33490 — Concentrated-liquidity V3 & InfinityCL cluster
+# ------------------------------------------------------------------------------
+[[cluster]]
+id = "cluster-0x37b33490"
+status = "active"
+category = "atomic_cl"
+observed_builders = ["48club", "jetbldr"]
+last_seen_block = 141563147
+tx_to_addresses = [
+  "0x37b33490837580cba87026caa74f609cf820b781",
+]
+log_or_trace_addresses = []
+vault_addresses = [
+  "0x681537aa7b98625199e49cb3e25aef8f260d6e7e",
+]
+retired_addresses = []
+notes = "Concentrated-liquidity cluster active on V3 and InfinityCL pools, settling inventory via vault 0x681537aa."
+
+  [[cluster.proofs]]
+  block = 141563147
+  builder = "jetbldr"
+  pool = "0x5ab8323ed8203808ebe3ab9cb2d08a835e6d9a5a22832f95fcdabb684ce3b6fb"
+  front_idx = 4
+  victim_idx = 5
+  back_idx = 6
+  front_tx = "0xab49d5523170d9f68235ead39a66d28f8e3765ea0ba31a9fc31d4b79a7272422"
+  victim_tx = "0xcfa9634d6bec78878d75fbb2e846aa6ecda6370814b86ac28f5939cadb48b7ac"
+  back_tx = "0x789bd0a9684db0701da45239e8080b5879b006a92382f3812705f33309b38b44"
+
+  [[cluster.proofs]]
+  block = 141552770
+  builder = "jetbldr"
+  pool = "0x0022f0dcd574a1e646250eebd086781823434504"
+  front_idx = 4
+  victim_idx = 5
+  back_idx = 6
+  front_tx = "0x1f36a17b82d2fc9afb5cf8b9d8e845cd02f823c2fb870abd0969d13efcfa0cc5"
+  victim_tx = "0xa265107903fce56d87d778625dc9d0cda07c54485f83390abb00d5df04e908ab"
+  back_tx = "0x5e212e355a1c6bcf3e8d18ec013dbf476da9d0918b8a683820d3e6b39afda744"
+
+  [[cluster.proofs]]
+  block = 141547286
+  builder = "jetbldr"
+  pool = "0x3323d6033ecec1c7c3f737d475f9cee29848bd16bc4ab0e7a11938e105c121eb"
+  front_idx = 5
+  victim_idx = 6
+  back_idx = 7
+  front_tx = "0x8958202bd35003a220c493c5f5eb0a766cc22c8f3b618fae430988a937845149"
+  victim_tx = "0x4b63d0dfa85fb8b3ceba117051e701534c71de5d4bbc297c8d0ee6509fbae5b5"
+  back_tx = "0x3c64fc72faa28e4d4a8cd79f7fc22a72db09621019eee53d7fadf07d4fb50df0"
+
+# ------------------------------------------------------------------------------
+# 10. cluster-0xadd20dec — EIP-7702 delegated CL cluster (impl 0xcb463af7)
+# ------------------------------------------------------------------------------
+[[cluster]]
+id = "cluster-0xadd20dec"
+status = "active"
+category = "atomic_cl"
+observed_builders = ["48club", "blockrazor", "nodereal"]
+last_seen_block = 141585558
+tx_to_addresses = [
+  "0xadd20decce1ffb5169a7fdab9460b63aa696a34f",
+  "0xcd3bf300c5d1a0189642a69485716580d0a57621",
+  "0x7cc5a95f6e688a917c899084b5cfd389de730fdf",
+  "0x1b6d4e42fc410364089ccc19e9a65f141d43e1df",
+]
+log_or_trace_addresses = [
+  "0xcb463af78405970ab506251048319746a770b237",
+]
+vault_addresses = []
+retired_addresses = []
+notes = "EIP-7702 delegated frontrun accounts sharing implementation 0xcb463af7, paired with backrun/inventory contract 0xadd20dec across V3 and InfinityCL pools."
+
+  [[cluster.proofs]]
+  block = 141580577
+  builder = "nodereal"
+  pool = "0x55d0119a43a0e2c54fd6eb1f17e3b883eedba602"
+  front_idx = 0
+  victim_idx = 1
+  back_idx = 2
+  front_tx = "0xb12db58f18313447898c5239085c9cfa1e7fec90ef3ce52163360672c08a12a1"
+  victim_tx = "0x40aef2175efc7450651b85efbd235dc7c22bc19f6a2d2236a7a561f9ca3c390f"
+  back_tx = "0xb10b151179509e44d4762b7e2da6fab2c9022507f58408cfc13d81fc0c554fd1"
+
+  [[cluster.proofs]]
+  block = 141578509
+  builder = "48club"
+  pool = "0x55d0119a43a0e2c54fd6eb1f17e3b883eedba602"
+  front_idx = 3
+  victim_idx = 4
+  back_idx = 5
+  front_tx = "0x9b61bf1adb0963983ee2ae59be5536f5370812eb52906ab2f7b70eb7a7e1e125"
+  victim_tx = "0x5bd7f4cebef625bd494569743c8d6c3de0ea0889ad014b34fb3f6f5c31ae3ee6"
+  back_tx = "0x8be36594af3da9604405c222913b296a121d16af272aa65b9576c92a740cdbf7"
+
+  [[cluster.proofs]]
+  block = 141572383
+  builder = "blockrazor"
+  pool = "0xfdbeffa804bc58e9edd720165f41a62b2ee251b6"
+  front_idx = 8
+  victim_idx = 9
+  back_idx = 10
+  front_tx = "0x9c32dd97e610be03e4df453788b0eee9be377d6be6c9e14da86a8429b0c0c32f"
+  victim_tx = "0x8859838d7de1ace8f1c15347e30289858941f381c466e7fed0701d5005d805ea"
+  back_tx = "0x16e7aa75bc252203607a6d4d2fe624eed8f8f6f03953be300443dfae017def41"
+
+  [[cluster.proofs]]
+  block = 141569971
+  builder = "blockrazor"
+  pool = "0xe6e51ea572502dbdf8b40834d0619f9a9144d3a5"
+  front_idx = 3
+  victim_idx = 4
+  back_idx = 6
+  front_tx = "0xb41962de9ca7858cde68bfb8f87acf2f51eccb5490584de16cd66644e299db3e"
+  victim_tx = "0x943c2a305c037f27b2927c0baa260bac1c7c323415d6258f7245b2cc0566d03e"
+  back_tx = "0x86a614335d6bf231e9150c443f0490977241027498878e0df89c84e43305095b"
+
+# ------------------------------------------------------------------------------
+# 11. cluster-0x060e3b65 — Split front/back atomic V3 cluster
+# ------------------------------------------------------------------------------
+[[cluster]]
+id = "cluster-0x060e3b65"
+status = "active"
+category = "atomic_v3"
+observed_builders = ["48club", "blockrazor", "jetbldr", "nodereal"]
+last_seen_block = 141573341
+tx_to_addresses = [
+  "0x060e3b654085060a4b6d0c8f22568c3f865f84bd",
+  "0x4441b69b1fbef55ad0a542d204ba6250833c2437",
+]
+log_or_trace_addresses = []
+vault_addresses = [
+  "0xd628ef30215c0d79ff9fd926b78da9ea4cceee44",
+]
+retired_addresses = []
+notes = "Split frontrun (0x060e3b65) and backrun (0x4441b69b) V3 sandwich contracts sharing vault 0xd628ef30."
+
+  [[cluster.proofs]]
+  block = 141573341
+  builder = "jetbldr"
+  pool = "0x49986efbeedea3ab962ca95caf86919860ecc9db"
+  front_idx = 11
+  victim_idx = 12
+  back_idx = 13
+  front_tx = "0x9742dbe5b0edb8fe489466b39a139bc553f953f4d7d524956ecbf8358cf07751"
+  victim_tx = "0x83b1e7ec2567dfef82fbb20bd316319f575a5c2ef53a74b47a921fa32a606db0"
+  back_tx = "0xe4024719d861753d7e991b6f191c928da40e4f7ce062298129e08f20b0aa9be9"
+
+  [[cluster.proofs]]
+  block = 141556204
+  builder = "blockrazor"
+  pool = "0x0de383928e4fcf0f90ad2d6a5ee18eb3b9d16a55"
+  front_idx = 3
+  victim_idx = 4
+  back_idx = 5
+  front_tx = "0x59eb99a150998f8b7e2f9b504f52919aec3683254ee3fad715742645771aa352"
+  victim_tx = "0xe4179c198004f9c0bb5b8ab4e5fcb06135c8a0fd8dc495f39df0414ba3aaf8bd"
+  back_tx = "0x2925317c495c98726544ee21fb2e0053cde46f801f141de9c5b6c8bfe6a537fc"
+
+  [[cluster.proofs]]
+  block = 141551502
+  builder = "blockrazor"
+  pool = "0xb77dd6813d1a1987b1fda58ef0aebb4879292317"
+  front_idx = 9
+  victim_idx = 10
+  back_idx = 11
+  front_tx = "0x003c09e48b4b228ea451ab533f463f1a92b2da889901084bea0df955b3ab1beb"
+  victim_tx = "0x7e2bb837c5415fa873b7c1bc1cb726b7c09b298e74a699818cccd5410a7c3daa"
+  back_tx = "0x8df56100cf934258d864d0c59d983e88b89521d1e7b137c7d6805b7599cc9f9a"
