@@ -10,21 +10,22 @@ Every cluster in [`sandwichers.toml`](sandwichers.toml) (and its deterministic J
 
 ## Active Registry Summary
 
-*Snapshot updated `2026-12-26` at block `141,588,562` (`11` active clusters, `19` `tx.to` contracts/accounts, `4` `log/trace` contracts, `8` vaults, `37` verified proof triplets).*
+*Snapshot updated `2026-12-26` at block `141,679,141` (`12` active clusters, `21` `tx.to` contracts/accounts, `4` `log/trace` contracts, `9` vaults, `41` verified proof triplets).*
 
 | Cluster ID | Category | Status | Filter Layer | Active Addresses | Observed Builders | Last Seen Block |
 | :--- | :--- | :--- | :--- | :--- | :--- | ---: |
-| `cluster-0x620b88dd` | `atomic_v2_v3` | `active` | `tx.to` + `vault` | 4 contracts, 1 vault | 48Club, BlockRazor, Jetbldr, NodeReal | `141,585,391` |
-| `cluster-0x52cc91cb` | `atomic_v2` | `active` | `log / trace` + `vault` | 3 internal contracts, 1 vault | 48Club | `141,581,195` |
-| `cluster-0xbbcccf3d` | `atomic_v3` | `active` | `tx.to` + `vault` | 2 contracts, 1 vault | 48Club, BlockRazor, NodeReal | `141,585,220` |
-| `cluster-0x78ce84d4` | `atomic_v3` | `active` | `tx.to` | 1 contract *(1 retired)* | 48Club, BlockRazor, Jetbldr, NodeReal | `141,585,273` |
-| `cluster-0x19f3ece0` | `atomic_v3` | `active` | `tx.to` + `vault` | 1 contract, 1 vault | 48Club, BlockRazor | `141,585,329` |
-| `cluster-0x51da2d95` | `atomic_v3` | `active` | `tx.to` | 1 contract | 48Club, BlockRazor | `141,585,265` |
-| `cluster-0x07d9fe3e` | `non_atomic_v2` | `active` | `tx.to` + `vault` | 2 contracts, 1 vault | 48Club, BlockRazor, NodeReal | `141,584,457` |
-| `cluster-0xf98de191` | `atomic_cl` | `active` | `tx.to` + `vault` | 1 contract, 1 vault | 48Club, BlockRazor, Jetbldr, NodeReal | `141,584,874` |
-| `cluster-0x37b33490` | `atomic_cl` | `active` | `tx.to` + `vault` | 1 contract, 1 vault | 48Club, Jetbldr | `141,563,147` |
-| `cluster-0xadd20dec` | `atomic_cl` | `active` | `tx.to` + `log / trace` | 4 contracts/7702 EOAs, 1 shared impl | 48Club, BlockRazor, NodeReal | `141,585,558` |
+| `cluster-0x620b88dd` | `atomic_v2_v3` | `active` | `tx.to` + `vault` | 4 contracts, 1 vault | 48Club, BlockRazor, Jetbldr, NodeReal | `141,676,706` |
+| `cluster-0x52cc91cb` | `atomic_v2` | `active` | `log / trace` + `vault` | 3 internal contracts, 1 vault | 48Club | `141,674,509` |
+| `cluster-0xbbcccf3d` | `atomic_v3` | `active` | `tx.to` + `vault` | 2 contracts, 1 vault | 48Club, BlockRazor, NodeReal | `141,678,887` |
+| `cluster-0x78ce84d4` | `atomic_v3` | `active` | `tx.to` | 1 contract *(1 retired)* | 48Club, BlockRazor, Jetbldr, NodeReal | `141,677,666` |
+| `cluster-0x19f3ece0` | `atomic_v3` | `active` | `tx.to` + `vault` | 1 contract, 1 vault | 48Club, BlockRazor | `141,678,352` |
+| `cluster-0x51da2d95` | `atomic_v3` | `active` | `tx.to` | 1 contract | 48Club, BlockRazor | `141,670,926` |
+| `cluster-0x07d9fe3e` | `non_atomic_v2` | `active` | `tx.to` + `vault` | 3 contracts, 1 vault | 48Club, BlockRazor, NodeReal | `141,678,104` |
+| `cluster-0xf98de191` | `atomic_cl` | `active` | `tx.to` + `vault` | 1 contract, 1 vault | 48Club, BlockRazor, Jetbldr, NodeReal | `141,678,752` |
+| `cluster-0x37b33490` | `atomic_cl` | `active` | `tx.to` + `vault` | 1 contract, 1 vault | 48Club, Jetbldr | `141,675,870` |
+| `cluster-0xadd20dec` | `atomic_cl` | `active` | `tx.to` + `log / trace` | 4 contracts/7702 EOAs, 1 shared impl | 48Club, BlockRazor, NodeReal | `141,677,791` |
 | `cluster-0x060e3b65` | `atomic_v3` | `active` | `tx.to` + `vault` | 2 contracts, 1 vault | 48Club, BlockRazor, Jetbldr, NodeReal | `141,573,341` |
+| `cluster-0x5cf7b61d` | `atomic_cl` | `active` | `tx.to` + `vault` | 1 contract *(3 retired)*, 1 funder EOA | 48Club, BlockRazor, Jetbldr, NodeReal | `141,678,211` |
 
 ---
 
