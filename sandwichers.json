@@ -3,8 +3,8 @@
     "schema_version": 1,
     "chain": "bsc",
     "chain_id": 56,
-    "updated_at": "2026-12-26T11:00:00Z",
-    "updated_block": 141588562,
+    "updated_at": "2026-12-26T22:19:00Z",
+    "updated_block": 141679141,
     "maintainer": "statediff-labs"
   },
   "safety": {
@@ -19,7 +19,8 @@
       "0x55d398326f99059ff775485246999027b3197955",
       "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
       "0x238a358808379702088667322f80ac48bad5e6c4",
-      "0xa0ffb9c1ce1fe56963b0321b32e7a0302114058b"
+      "0xa0ffb9c1ce1fe56963b0321b32e7a0302114058b",
+      "0x28e2ea090877bf75740558f6bfb36a5ffee9e9df"
     ]
   },
   "active_filters": {
@@ -35,6 +36,7 @@
       "0x51da2d95a5e3c1a642d9287b39acd582ec19b791",
       "0x07d9fe3e5f317c1facb985e1dee13fcec59777a3",
       "0x953b1372e5d70e0ce28840604e2d40ff7d752859",
+      "0x529b65ef594fc7f57c71f31139db57bb24dcb9a4",
       "0xf98de191900c6064f3f3996fe2d0c1632d68f417",
       "0x37b33490837580cba87026caa74f609cf820b781",
       "0xadd20decce1ffb5169a7fdab9460b63aa696a34f",
@@ -42,7 +44,8 @@
       "0x7cc5a95f6e688a917c899084b5cfd389de730fdf",
       "0x1b6d4e42fc410364089ccc19e9a65f141d43e1df",
       "0x060e3b654085060a4b6d0c8f22568c3f865f84bd",
-      "0x4441b69b1fbef55ad0a542d204ba6250833c2437"
+      "0x4441b69b1fbef55ad0a542d204ba6250833c2437",
+      "0x5cf7b61dff91cfb707e5691507fda3ec41c2507f"
     ],
     "log_or_trace_addresses": [
       "0x6f307a1b4581dc975c6441377029497ccd5f11a3",
@@ -58,7 +61,8 @@
       "0x06e0e923e01023bb523901827cc4349347bb49f8",
       "0x144d395b5562c742259932d2ee6e1d8d092a21b8",
       "0x681537aa7b98625199e49cb3e25aef8f260d6e7e",
-      "0xd628ef30215c0d79ff9fd926b78da9ea4cceee44"
+      "0xd628ef30215c0d79ff9fd926b78da9ea4cceee44",
+      "0xfa9d84063cf66cb4c22ccbfeb46bc501aba93347"
     ]
   },
   "clusters": [
@@ -72,7 +76,7 @@
         "jetbldr",
         "nodereal"
       ],
-      "last_seen_block": 141585391,
+      "last_seen_block": 141676706,
       "tx_to_addresses": [
         "0x80a4db534975a6e9c1f03541ded2d04341dbb818",
         "0x81a21c5df04e153e70d7575c888d032d54f83039",
@@ -150,7 +154,7 @@
       "observed_builders": [
         "48club"
       ],
-      "last_seen_block": 141581195,
+      "last_seen_block": 141674509,
       "tx_to_addresses": [],
       "log_or_trace_addresses": [
         "0x6f307a1b4581dc975c6441377029497ccd5f11a3",
@@ -207,7 +211,7 @@
         "blockrazor",
         "nodereal"
       ],
-      "last_seen_block": 141585220,
+      "last_seen_block": 141678887,
       "tx_to_addresses": [
         "0xbbcccf3d12d21d8022ae67be0b238816291257d4",
         "0xc47b0de0cc87e87f1997aa0c7d221f10da496038"
@@ -264,7 +268,7 @@
         "jetbldr",
         "nodereal"
       ],
-      "last_seen_block": 141585273,
+      "last_seen_block": 141677666,
       "tx_to_addresses": [
         "0x78ce84d4c9c710e9e01bd236194794a563b90f38"
       ],
@@ -329,7 +333,7 @@
         "48club",
         "blockrazor"
       ],
-      "last_seen_block": 141585329,
+      "last_seen_block": 141678352,
       "tx_to_addresses": [
         "0x19f3ece05222b6f31b28e4efcdc01a73a4729cb0"
       ],
@@ -383,7 +387,7 @@
         "48club",
         "blockrazor"
       ],
-      "last_seen_block": 141585265,
+      "last_seen_block": 141670926,
       "tx_to_addresses": [
         "0x51da2d95a5e3c1a642d9287b39acd582ec19b791"
       ],
@@ -436,10 +440,11 @@
         "blockrazor",
         "nodereal"
       ],
-      "last_seen_block": 141584457,
+      "last_seen_block": 141678104,
       "tx_to_addresses": [
         "0x07d9fe3e5f317c1facb985e1dee13fcec59777a3",
-        "0x953b1372e5d70e0ce28840604e2d40ff7d752859"
+        "0x953b1372e5d70e0ce28840604e2d40ff7d752859",
+        "0x529b65ef594fc7f57c71f31139db57bb24dcb9a4"
       ],
       "log_or_trace_addresses": [],
       "vault_addresses": [
@@ -493,7 +498,7 @@
         "jetbldr",
         "nodereal"
       ],
-      "last_seen_block": 141584874,
+      "last_seen_block": 141678752,
       "tx_to_addresses": [
         "0xf98de191900c6064f3f3996fe2d0c1632d68f417"
       ],
@@ -547,7 +552,7 @@
         "48club",
         "jetbldr"
       ],
-      "last_seen_block": 141563147,
+      "last_seen_block": 141675870,
       "tx_to_addresses": [
         "0x37b33490837580cba87026caa74f609cf820b781"
       ],
@@ -602,7 +607,7 @@
         "blockrazor",
         "nodereal"
       ],
-      "last_seen_block": 141585558,
+      "last_seen_block": 141677791,
       "tx_to_addresses": [
         "0xadd20decce1ffb5169a7fdab9460b63aa696a34f",
         "0xcd3bf300c5d1a0189642a69485716580d0a57621",
@@ -716,6 +721,77 @@
           "front_tx": "0x003c09e48b4b228ea451ab533f463f1a92b2da889901084bea0df955b3ab1beb",
           "victim_tx": "0x7e2bb837c5415fa873b7c1bc1cb726b7c09b298e74a699818cccd5410a7c3daa",
           "back_tx": "0x8df56100cf934258d864d0c59d983e88b89521d1e7b137c7d6805b7599cc9f9a"
+        }
+      ]
+    },
+    {
+      "id": "cluster-0x5cf7b61d",
+      "status": "active",
+      "category": "atomic_cl",
+      "observed_builders": [
+        "48club",
+        "blockrazor",
+        "jetbldr",
+        "nodereal"
+      ],
+      "last_seen_block": 141678211,
+      "tx_to_addresses": [
+        "0x5cf7b61dff91cfb707e5691507fda3ec41c2507f"
+      ],
+      "log_or_trace_addresses": [],
+      "vault_addresses": [
+        "0xfa9d84063cf66cb4c22ccbfeb46bc501aba93347"
+      ],
+      "retired_addresses": [
+        "0x2271e1e75035b920c61649dfa97993666edc5bb4",
+        "0x57665b8c0a20bb7f1f36e3f44d643e8b21657cbb",
+        "0xe8db90bfb0282fafd8f71aea26db0322ff6a1686"
+      ],
+      "notes": "Rotates executor contracts roughly every 6-8 hours under funder/treasury EOA 0xfa9d8406 (0xe8db90bf -> 0x57665b8c -> 0x2271e1e7 -> 0x5cf7b61d), executing atomic UniV4/V3 sandwiches and non-atomic V2/V3 legs.",
+      "proofs": [
+        {
+          "block": 141677084,
+          "builder": "48club",
+          "pool": "0x258907d03806aad208f23147bf05d4e5f69eaba5c6ded94f02d98445add62c31",
+          "front_idx": 16,
+          "victim_idx": 17,
+          "back_idx": 18,
+          "front_tx": "0xae376bd5e93d0eaca519374c3946822b79df2f05d2ef3901e39ca7b1a77048b3",
+          "victim_tx": "0xf63b8e92059c5cef3b86c3b5bda6f14ecbf50706a48fa3787261f3f168727c01",
+          "back_tx": "0xf7c8910a2531cb8a6aa786232b4bcd28bea9f39e0f88036a290aefdb10ba8a5f"
+        },
+        {
+          "block": 141675138,
+          "builder": "jetbldr",
+          "pool": "0x8321c1f53959b14ece4b5400e60aeac59e7b6b8bac446f2f0a89b9e84e68a08a",
+          "front_idx": 3,
+          "victim_idx": 4,
+          "back_idx": 5,
+          "front_tx": "0x869cdccd90526816c97c84e811944e51edfa6d2b9293a39d34ef5ecbd10a119b",
+          "victim_tx": "0x15418ea2e2619551b8db939e68c463266648ae141d6bc1a2f6bc4c50acef7fc6",
+          "back_tx": "0x801e19bbf14ca28d1b0a105e1c9f808c30b836aa70f36dd9d6ee295563e74e7e"
+        },
+        {
+          "block": 141646249,
+          "builder": "48club",
+          "pool": "0xce09e903442eabb48c525aa29c9c4238f146a6df",
+          "front_idx": 7,
+          "victim_idx": 8,
+          "back_idx": 9,
+          "front_tx": "0xc4bcbed6e5a0f04e5464c2a2e33cd99f05a33dee65d48bd0c78002862419d02d",
+          "victim_tx": "0x02622eef35103ad39d9c0d315a10b6eb9d6dcd70f75e2e6126516ddcae23a4d8",
+          "back_tx": "0x37fd80c2f3f92b84940ba3fa0701869c7bc436e51c8588846d9beb49c9dcf594"
+        },
+        {
+          "block": 141605208,
+          "builder": "48club",
+          "pool": "0x8321c1f53959b14ece4b5400e60aeac59e7b6b8bac446f2f0a89b9e84e68a08a",
+          "front_idx": 1,
+          "victim_idx": 2,
+          "back_idx": 3,
+          "front_tx": "0x15564c17bd90e2b61fd691e7169cc615f53a743d4da799876eac3ac256ff298c",
+          "victim_tx": "0x6436083004dc1637feae2e7fa15958916c168c8df522147c722f37c3d87ba4d4",
+          "back_tx": "0x5341fd87386190cf97614f09024eac2dd8730645f74225badcc43a18b0303492"
         }
       ]
     }
